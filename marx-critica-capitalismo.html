@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karl Marx: la crítica del capitalismo — Historia de la Filosofía · IES Alquipir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAF9F5;
+            --bg-secondary: #F0EDE6;
+            --bg-card: #FFFFFF;
+            --text-primary: #2D2B28;
+            --text-secondary: #6B6560;
+            --text-tertiary: #9B9590;
+            --accent: #D97757;
+            --accent-hover: #C4603F;
+            --accent-light: rgba(217, 119, 87, 0.08);
+            --accent-light-hover: rgba(217, 119, 87, 0.14);
+            --blue-accent: #3B82B6;
+            --blue-light: rgba(59, 130, 182, 0.08);
+            --green-accent: #4A9D6E;
+            --green-light: rgba(74, 157, 110, 0.08);
+            --purple-accent: #7C5CBF;
+            --purple-light: rgba(124, 92, 191, 0.08);
+            --gold-accent: #B8860B;
+            --gold-light: rgba(184, 134, 11, 0.06);
+            --red-accent: #C0392B;
+            --red-light: rgba(192, 57, 43, 0.07);
+            --border: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(0, 0, 0, 0.12);
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-lg: 0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-xl: 0 8px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            min-height: 100vh;
+            font-size: 19px;
+        }
+
+        /* ═══════════════════════════════════════════
+           TOP NAV BAR
+        ═══════════════════════════════════════════ */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(250, 249, 245, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
+        .topbar-logo { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--accent); letter-spacing: -0.5px; }
+        .topbar-divider { width: 1px; height: 20px; background: var(--border-hover); }
+        .topbar-section { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+        .btn-home {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; background: var(--accent); color: #fff;
+            border: none; border-radius: var(--radius-sm);
+            font-family: inherit; font-size: 13px; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-home:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .btn-home svg { width: 16px; height: 16px; }
+
+        /* ═══════════════════════════════════════════
+           HERO
+        ═══════════════════════════════════════════ */
+        .hero { max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; text-align: center; }
+        .hero-overline {
+            display: inline-block; font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent);
+            margin-bottom: 16px; padding: 6px 14px;
+            background: var(--accent-light); border-radius: 20px;
+        }
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(32px, 5.5vw, 52px); font-weight: 400;
+            line-height: 1.15; color: var(--text-primary);
+            margin-bottom: 20px; letter-spacing: -0.5px;
+        }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero-subtitle {
+            font-size: 20px; color: var(--text-secondary);
+            max-width: 800px; margin: 0 auto 28px; line-height: 1.6;
+        }
+        .hero-meta {
+            display: flex; align-items: center; justify-content: center;
+            gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--text-tertiary);
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+        /* ═══════════════════════════════════════════
+           INTRO QUOTE
+        ═══════════════════════════════════════════ */
+        .intro-quote {
+            max-width: 1200px; margin: 0 auto 48px; padding: 28px 32px;
+            background: var(--gold-light); border-left: 4px solid var(--gold-accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-family: 'Instrument Serif', serif; font-size: 22px;
+            font-style: italic; color: var(--text-primary); line-height: 1.6;
+        }
+        .intro-quote cite {
+            display: block; font-family: 'DM Sans', sans-serif;
+            font-style: normal; font-size: 14px; color: var(--text-tertiary);
+            margin-top: 12px; font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════
+           CONTENT SECTIONS
+        ═══════════════════════════════════════════ */
+        .content { max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+        .section-block { margin-bottom: 48px; }
+        .section-block-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .section-number {
+            font-family: 'Instrument Serif', serif; font-size: 32px;
+            color: var(--accent); opacity: 0.5; line-height: 1; min-width: 32px;
+        }
+        .section-label h2 {
+            font-family: 'Instrument Serif', serif; font-size: 28px;
+            font-weight: 400; color: var(--text-primary); line-height: 1.2;
+        }
+        .section-label .overline {
+            font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px; color: var(--accent);
+        }
+        .text-content { font-size: 19px; color: var(--text-primary); line-height: 1.8; }
+        .text-content p { margin-bottom: 16px; }
+        .text-content strong { color: var(--text-primary); font-weight: 600; }
+
+        /* ═══════════════════════════════════════════
+           CARDS GRID
+        ═══════════════════════════════════════════ */
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px; margin-bottom: 48px;
+        }
+        .card-btn {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 24px; cursor: pointer;
+            text-align: left; transition: all 0.25s ease;
+            display: flex; flex-direction: column; gap: 8px;
+            position: relative; overflow: hidden; font-family: inherit;
+        }
+        .card-btn:hover { border-color: var(--border-hover); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .card-btn .card-icon { font-size: 28px; margin-bottom: 4px; }
+        .card-btn .card-title { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--text-primary); line-height: 1.3; }
+        .card-btn .card-desc { font-size: 16px; color: var(--text-secondary); line-height: 1.5; }
+        .card-btn .card-arrow { position: absolute; top: 20px; right: 20px; font-size: 18px; color: var(--accent); transition: transform 0.2s; }
+        .card-btn:hover .card-arrow { transform: translateX(3px); }
+
+        .card-btn.blue   { border-left: 3px solid var(--blue-accent); }
+        .card-btn.blue:hover   { background: var(--blue-light); }
+        .card-btn.green  { border-left: 3px solid var(--green-accent); }
+        .card-btn.green:hover  { background: var(--green-light); }
+        .card-btn.purple { border-left: 3px solid var(--purple-accent); }
+        .card-btn.purple:hover { background: var(--purple-light); }
+        .card-btn.gold   { border-left: 3px solid var(--gold-accent); }
+        .card-btn.gold:hover   { background: var(--gold-light); }
+        .card-btn.accent { border-left: 3px solid var(--accent); }
+        .card-btn.accent:hover { background: var(--accent-light); }
+        .card-btn.red    { border-left: 3px solid var(--red-accent); }
+        .card-btn.red:hover    { background: var(--red-light); }
+
+        /* ═══════════════════════════════════════════
+           MODAL
+        ═══════════════════════════════════════════ */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; z-index: 500;
+            background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            justify-content: center; align-items: center; padding: 24px;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-box {
+            background: var(--bg-primary); border-radius: var(--radius-lg);
+            max-width: 920px; width: 100%; max-height: 85vh; overflow-y: auto;
+            box-shadow: var(--shadow-xl); position: relative; transition: all 0.3s ease;
+        }
+        .modal-box.fullscreen { max-width: 100%; max-height: 100%; height: 100vh; border-radius: 0; }
+        .modal-topbar {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 24px; background: rgba(250, 249, 245, 0.95);
+            backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+        }
+        .modal-topbar-title { font-family: 'Instrument Serif', serif; font-size: 18px; color: var(--text-primary); }
+        .modal-topbar-actions { display: flex; gap: 8px; }
+        .btn-modal-action {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); background: var(--bg-card);
+            color: var(--text-secondary); cursor: pointer; transition: all 0.2s; font-family: inherit;
+        }
+        .btn-modal-action:hover { border-color: var(--border-hover); color: var(--text-primary); background: var(--bg-secondary); }
+        .btn-modal-action svg { width: 18px; height: 18px; }
+        .modal-content { padding: 32px; }
+        .modal-content h3 {
+            font-family: 'Instrument Serif', serif; font-size: 28px; font-weight: 400;
+            margin-bottom: 20px; color: var(--text-primary); line-height: 1.3;
+        }
+        .modal-content h4 { font-size: 19px; font-weight: 600; margin: 24px 0 10px; color: var(--text-primary); }
+        .modal-content p { margin-bottom: 14px; font-size: 19px; line-height: 1.8; color: var(--text-primary); }
+        .modal-content ul, .modal-content ol { margin: 10px 0 18px 20px; font-size: 19px; line-height: 1.8; }
+        .modal-content li { margin-bottom: 6px; }
+        .modal-content .highlight-box {
+            background: var(--accent-light); border-left: 3px solid var(--accent);
+            padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 18px 0; font-size: 18px;
+        }
+        .modal-content .highlight-box.blue { background: var(--blue-light); border-left-color: var(--blue-accent); }
+        .modal-content .highlight-box.red  { background: var(--red-light);  border-left-color: var(--red-accent); }
+        .modal-content .quote-box {
+            background: var(--gold-light); border-left: 3px solid var(--gold-accent);
+            padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 18px 0; font-family: 'Instrument Serif', serif;
+            font-style: italic; font-size: 20px; line-height: 1.6;
+        }
+        .modal-content .quote-box cite { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 14px; color: var(--text-tertiary); margin-top: 8px; }
+        .modal-content .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+        .modal-content .concept-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; }
+        .modal-content .concept-item strong { display: block; font-size: 17px; margin-bottom: 4px; color: var(--accent); }
+        .modal-content .concept-item span { font-size: 16px; color: var(--text-secondary); line-height: 1.6; }
+        .modal-content .thinker-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 14px 0; }
+        .modal-content .thinker-card h4 { margin-top: 0; color: var(--accent); }
+        .modal-content .thinker-card .dates { font-size: 14px; color: var(--text-tertiary); margin-bottom: 8px; }
+        .modal-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+        .modal-content th { background: var(--bg-secondary); padding: 10px 14px; text-align: left; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); border-bottom: 2px solid var(--border); }
+        .modal-content td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 16px; }
+        .modal-content td:first-child { font-weight: 600; font-size: 14px; color: var(--text-secondary); background: var(--bg-secondary); width: 28%; }
+
+        /* ═══════════════════════════════════════════
+           FULL PAGE OVERLAY
+        ═══════════════════════════════════════════ */
+        .page-overlay {
+            display: none; position: fixed; inset: 0; z-index: 400;
+            background: var(--bg-primary); overflow-y: auto;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .page-overlay.active { display: block; opacity: 1; }
+        .page-topbar {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 24px; background: rgba(250, 249, 245, 0.95);
+            backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+        }
+        .page-topbar-left { display: flex; align-items: center; gap: 12px; }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 500;
+            color: var(--text-secondary); cursor: pointer; transition: all 0.2s; text-decoration: none;
+        }
+        .btn-back:hover { border-color: var(--border-hover); color: var(--text-primary); background: var(--bg-secondary); }
+        .btn-back svg { width: 16px; height: 16px; }
+        .modal-topbar-title { font-family: 'Instrument Serif', serif; font-size: 18px; color: var(--text-primary); }
+        .page-content { max-width: 1000px; margin: 0 auto; padding: 40px 24px 60px; }
+        .page-content h2 { font-family: 'Instrument Serif', serif; font-size: 36px; font-weight: 400; margin-bottom: 24px; line-height: 1.2; }
+        .page-content h3 { font-family: 'Instrument Serif', serif; font-size: 26px; font-weight: 400; margin: 32px 0 14px; color: var(--text-primary); }
+        .page-content h4 { font-size: 19px; font-weight: 600; margin: 24px 0 10px; }
+        .page-content p { margin-bottom: 14px; font-size: 19px; line-height: 1.8; }
+        .page-content ul, .page-content ol { margin: 10px 0 18px 22px; font-size: 19px; line-height: 1.8; }
+        .page-content li { margin-bottom: 6px; }
+        .page-content .highlight-box {
+            background: var(--accent-light); border-left: 3px solid var(--accent);
+            padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 18px 0;
+        }
+        .page-content .highlight-box.blue { background: var(--blue-light); border-left-color: var(--blue-accent); }
+        .page-content .highlight-box.green { background: var(--green-light); border-left-color: var(--green-accent); }
+        .page-content .highlight-box.red  { background: var(--red-light);  border-left-color: var(--red-accent); }
+        .page-content .quote-box {
+            background: var(--gold-light); border-left: 3px solid var(--gold-accent);
+            padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 18px 0;
+            font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; line-height: 1.6;
+        }
+        .page-content .quote-box cite { display: block; font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 14px; color: var(--text-tertiary); margin-top: 8px; }
+        .page-content .thinker-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 14px 0; }
+        .page-content .thinker-card h4 { margin-top: 0; color: var(--accent); }
+        .page-content .thinker-card .dates { font-size: 14px; color: var(--text-tertiary); margin-bottom: 8px; }
+        .page-content .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+        .page-content .concept-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; }
+        .page-content .concept-item strong { display: block; font-size: 17px; margin-bottom: 4px; color: var(--accent); }
+        .page-content .concept-item span { font-size: 16px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ═══════════════════════════════════════════
+           FORO SECTION
+        ═══════════════════════════════════════════ */
+        .foro-section { max-width: 1200px; margin: 0 auto 48px; padding: 0 24px; }
+        .foro-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+        .foro-card-image { flex-shrink: 0; width: 180px; height: 80px; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary); border-radius: var(--radius); }
+        .foro-card-text { flex: 1; min-width: 260px; }
+        .foro-card-text h3 { font-family: 'Instrument Serif', serif; font-size: 24px; font-weight: 400; margin-bottom: 10px; }
+        .foro-card-text p { font-size: 17px; color: var(--text-secondary); margin-bottom: 16px; }
+        .step-list { list-style: none; margin: 0 0 20px 0; }
+        .step-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; font-size: 16px; color: var(--text-secondary); }
+        .step-number { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+        .btn-classroom { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: #1a73e8; color: #fff; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+        .btn-classroom:hover { background: #1557b0; transform: translateY(-1px); }
+        .btn-classroom svg { width: 20px; height: 20px; }
+
+        /* ═══════════════════════════════════════════
+           DIVIDER / FOOTER
+        ═══════════════════════════════════════════ */
+        .divider { max-width: 1200px; margin: 0 auto 40px; padding: 0 24px; }
+        .divider-line { border: none; border-top: 1px solid var(--border); }
+        .footer { text-align: center; padding: 32px 24px 40px; font-size: 13px; color: var(--text-tertiary); border-top: 1px solid var(--border); }
+        .footer a { color: var(--accent); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+        .footer-phi { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--accent); opacity: 0.35; margin-bottom: 8px; }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+        ═══════════════════════════════════════════ */
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════ */
+        @media (max-width: 640px) {
+            body { font-size: 17px; }
+            .hero { padding: 40px 16px 32px; }
+            .hero h1 { font-size: 28px; }
+            .content { padding: 0 16px 40px; }
+            .modal-content { padding: 24px 18px; }
+            .modal-content p, .modal-content ul, .modal-content ol { font-size: 17px; }
+            .page-content { padding: 28px 16px 48px; }
+            .page-content p, .page-content ul, .page-content ol { font-size: 17px; }
+            .foro-card { padding: 24px; flex-direction: column; align-items: flex-start; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .topbar { padding: 10px 16px; }
+            .topbar-section { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="topbar-logo">φ</span>
+        <div class="topbar-divider"></div>
+        <span class="topbar-section">Historia de la Filosofía · 2º Bachillerato</span>
+    </div>
+    <a class="btn-home" href="https://pacofilo.github.io/filoalquipir/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Página principal
+    </a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <span class="hero-overline">Siglo XIX · Filosofía social y política</span>
+    <h1>La crítica del <em>capitalismo</em>:<br>el pensamiento de <em>Karl Marx</em></h1>
+    <p class="hero-subtitle">El materialismo histórico, la teoría de la alienación, la lucha de clases y el proyecto de emancipación humana: las ideas que transformaron el pensamiento político y social de los siglos XIX y XX.</p>
+    <div class="hero-meta">
+        <span>📚 Historia de la Filosofía</span>
+        <span>🎓 2º Bachillerato</span>
+        <span>🏫 IES Alquipir · Cehegín</span>
+    </div>
+</section>
+
+<!-- INTRODUCTORY QUOTE -->
+<div class="intro-quote reveal">
+    «Los filósofos no han hecho más que interpretar el mundo de distintos modos; de lo que se trata es de <em>transformarlo</em>.»
+    <cite>— Karl Marx, <em>Tesis sobre Feuerbach</em>, tesis XI (1845)</cite>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+    <!-- SECTION 01 -->
+    <div class="section-block reveal">
+        <div class="section-block-header">
+            <div class="section-number">01</div>
+            <div class="section-label">
+                <span class="overline">Contexto y punto de partida</span>
+                <h2>El mundo que Marx encontró</h2>
+            </div>
+        </div>
+        <div class="text-content">
+            <p>Marx no elaboró su filosofía en el vacío: su pensamiento es una respuesta apasionada a la realidad histórica del <strong>capitalismo industrial del siglo XIX</strong>. Para comprender su obra, hay que situarla en su contexto y entender las corrientes de pensamiento que la hicieron posible. Pulsa en cada tarjeta:</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <button class="card-btn blue reveal" onclick="openModal('modal-contexto')">
+            <span class="card-icon">🏭</span>
+            <span class="card-title">El contexto histórico</span>
+            <span class="card-desc">La Revolución Industrial, el capitalismo liberal y las condiciones de vida del proletariado en la Europa del siglo XIX.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn green reveal" onclick="openModal('modal-influencias')">
+            <span class="card-icon">🧩</span>
+            <span class="card-title">Influencias filosóficas</span>
+            <span class="card-desc">Hegel y la dialéctica, Feuerbach y el materialismo, la economía política clásica y el socialismo utópico.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn gold reveal" onclick="openModal('modal-vida')">
+            <span class="card-icon">📜</span>
+            <span class="card-title">Vida y obra</span>
+            <span class="card-desc">De Tréveris a Londres: la biografía intelectual de Marx y sus principales escritos.</span>
+            <span class="card-arrow">→</span>
+        </button>
+    </div>
+
+    <!-- SECTION 02 -->
+    <div class="section-block reveal">
+        <div class="section-block-header">
+            <div class="section-number">02</div>
+            <div class="section-label">
+                <span class="overline">Las grandes teorías</span>
+                <h2>El pensamiento marxista en profundidad</h2>
+            </div>
+        </div>
+        <div class="text-content">
+            <p>El edificio intelectual de Marx se levanta sobre tres pilares: una teoría de la historia (el materialismo histórico), un análisis del capitalismo (la alienación y la plusvalía) y una teoría de la transformación social (la lucha de clases y la revolución). Explora cada uno:</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <button class="card-btn accent reveal" onclick="openPage('page-materialismo')">
+            <span class="card-icon">⚙️</span>
+            <span class="card-title">El materialismo histórico</span>
+            <span class="card-desc">La historia como proceso material. Modos de producción, infraestructura, superestructura e ideología.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn red reveal" onclick="openPage('page-capitalismo')">
+            <span class="card-icon">💰</span>
+            <span class="card-title">La crítica del capitalismo</span>
+            <span class="card-desc">La alienación del trabajo, la plusvalía como robo institucionalizado y el fetichismo de la mercancía.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn purple reveal" onclick="openPage('page-clases')">
+            <span class="card-icon">⚔️</span>
+            <span class="card-title">La lucha de clases</span>
+            <span class="card-desc">El motor de la historia, la relación burguesía-proletariado y el Manifiesto Comunista.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn green reveal" onclick="openModal('modal-comunismo')">
+            <span class="card-icon">🔴</span>
+            <span class="card-title">El comunismo</span>
+            <span class="card-desc">La sociedad sin clases como horizonte: revolución, dictadura del proletariado y emancipación humana.</span>
+            <span class="card-arrow">→</span>
+        </button>
+    </div>
+
+    <!-- SECTION 03 -->
+    <div class="section-block reveal">
+        <div class="section-block-header">
+            <div class="section-number">03</div>
+            <div class="section-label">
+                <span class="overline">Para repasar y debatir</span>
+                <h2>Conceptos, balance y actualidad</h2>
+            </div>
+        </div>
+        <div class="text-content">
+            <p>Antes de participar en el foro, consolida los conceptos clave y reflexiona sobre el legado y los límites del pensamiento marxista:</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <button class="card-btn blue reveal" onclick="openModal('modal-glosario')">
+            <span class="card-icon">📖</span>
+            <span class="card-title">Glosario marxista</span>
+            <span class="card-desc">Definiciones de los conceptos esenciales: alienación, plusvalía, fetichismo, ideología, praxis y más.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn purple reveal" onclick="openModal('modal-legado')">
+            <span class="card-icon">🌍</span>
+            <span class="card-title">Legado y críticas</span>
+            <span class="card-desc">El impacto histórico del marxismo, sus aplicaciones, sus fracasos y la vigencia de su diagnóstico.</span>
+            <span class="card-arrow">→</span>
+        </button>
+
+        <button class="card-btn accent reveal" onclick="openModal('modal-preguntas')">
+            <span class="card-icon">❓</span>
+            <span class="card-title">Preguntas para el foro</span>
+            <span class="card-desc">Cuestiones de reflexión para orientar tu participación en el debate de Kialo Edu.</span>
+            <span class="card-arrow">→</span>
+        </button>
+    </div>
+
+</div><!-- /content -->
+
+<div class="divider"><hr class="divider-line"></div>
+
+<!-- FORO SECTION -->
+<div class="foro-section reveal">
+    <div class="foro-card">
+        <div class="foro-card-image">
+            <svg width="180" height="48" viewBox="0 0 180 48" xmlns="http://www.w3.org/2000/svg">
+                <g>
+                    <path d="M12 24 Q12 14 22 10" stroke="#4A9EDB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M12 24 Q12 17 20 14" stroke="#4A9EDB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M12 24 Q12 20 18 18" stroke="#4A9EDB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M12 24 L16 22" stroke="#4A9EDB" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="12" cy="24" r="3" fill="#4A9EDB"/>
+                    <text x="32" y="30" font-family="'DM Sans', sans-serif" font-size="24" font-weight="700" fill="#2D2B28">kialo</text>
+                    <text x="105" y="30" font-family="'DM Sans', sans-serif" font-size="24" font-weight="400" fill="#6B6560">edu</text>
+                </g>
+            </svg>
+        </div>
+        <div class="foro-card-text">
+            <h3>Participa en el foro de debate</h3>
+            <p>Tras revisar los contenidos de esta página, participarás en un foro de discusión en <strong>Kialo Edu</strong> sobre si el análisis marxista del capitalismo sigue siendo válido en el siglo XXI.</p>
+            <ul class="step-list">
+                <li><span class="step-number">1</span><span>Lee atentamente todos los contenidos de esta web.</span></li>
+                <li><span class="step-number">2</span><span>Entra en <strong>Google Classroom</strong> con tu cuenta del centro.</span></li>
+                <li><span class="step-number">3</span><span>En Classroom encontrarás el <strong>enlace al foro de Kialo Edu</strong> para participar en el debate.</span></li>
+            </ul>
+            <a class="btn-classroom" href="https://classroom.google.com" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                Ir a Google Classroom
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="divider"><hr class="divider-line"></div>
+<footer class="footer">
+    <div class="footer-phi">φ</div>
+    <p>Departamento de Filosofía · <a href="https://pacofilo.github.io/filoalquipir/" target="_blank">IES Alquipir</a> · Cehegín, Murcia<br>Francisco Jiménez Amor</p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════════════════════════════ -->
+
+<!-- MODAL: El contexto histórico -->
+<div class="modal-overlay" id="modal-contexto">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">El contexto histórico</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-contexto')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>El capitalismo industrial del siglo XIX</h3>
+
+            <h4>La Revolución Industrial como punto de partida</h4>
+            <p>Marx nace en 1818 en plena expansión de la <strong>Revolución Industrial</strong>, que transforma radicalmente las condiciones de vida y trabajo de millones de personas en Europa occidental. El tránsito de la manufactura artesanal a la producción fabril a gran escala no es solo un fenómeno técnico: es una reorganización total de las relaciones sociales.</p>
+            <p>Las condiciones en las fábricas del Manchester o el Birmingham de mediados del siglo XIX son devastadoras: jornadas laborales de doce a dieciséis horas, trabajo infantil generalizado desde los cinco o seis años, hacinamiento en barrios insalubres sin agua corriente ni alcantarillado, salarios de mera subsistencia. Engels, amigo y colaborador de Marx, los describe con detalle escalofriante en <em>La situación de la clase obrera en Inglaterra</em> (1845).</p>
+
+            <h4>El capitalismo liberal y su ideología</h4>
+            <p>El sistema económico dominante es el <strong>capitalismo liberal</strong>, fundamentado en la propiedad privada de los medios de producción, el libre mercado y la teoría del laissez-faire. Sus defensores intelectuales —Adam Smith, David Ricardo— proclaman que el libre intercambio beneficia a todos: la competencia eleva la productividad y la riqueza se difunde naturalmente. Para Marx, esta teoría no es ciencia neutral, sino <strong>ideología</strong>: justifica un sistema de explotación presentándolo como natural e inevitable.</p>
+
+            <h4>El mapa de clases de la Europa industrial</h4>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <strong>Burguesía</strong>
+                    <span>Propietaria de los medios de producción (fábricas, máquinas, tierra). Clase dominante que controla también el Estado y la cultura.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Proletariado</strong>
+                    <span>Clase obrera industrial. No posee más que su fuerza de trabajo, que se ve obligada a vender para sobrevivir.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Pequeña burguesía</strong>
+                    <span>Artesanos, comerciantes, pequeños propietarios. Clase intermedia en proceso de proletarización progresiva.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Campesinado</strong>
+                    <span>Mayoritario en número pero con escasa conciencia de clase. Marx lo considera una clase políticamente conservadora.</span>
+                </div>
+            </div>
+
+            <h4>El fermento político: revoluciones y movimientos obreros</h4>
+            <p>El siglo XIX es también la época de las revoluciones. Las oleadas de 1830 y 1848 agitan toda Europa. En 1848, el año en que Marx y Engels publican el <em>Manifiesto Comunista</em>, estalla simultáneamente en Francia, Alemania, Austria, Italia y otros países. El movimiento obrero comienza a organizarse: nacen las primeras asociaciones de trabajadores, los sindicatos y los partidos socialistas. Marx será el principal teórico de la I Internacional (Asociación Internacional de Trabajadores, 1864).</p>
+
+            <div class="highlight-box">
+                <strong>Idea clave:</strong> Marx no estudia el capitalismo desde fuera ni como espectador neutral: su filosofía es una respuesta comprometida a una situación de injusticia masiva que tiene delante de los ojos.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Influencias filosóficas -->
+<div class="modal-overlay" id="modal-influencias">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">Influencias filosóficas</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-influencias')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>Las fuentes del pensamiento marxista</h3>
+            <p>El propio Engels afirmó que el marxismo tenía tres fuentes principales: la filosofía clásica alemana, la economía política inglesa y el socialismo francés. Marx asimila estas tradiciones de forma crítica: las toma, las invierte y las transforma.</p>
+
+            <h4>1. Hegel: la dialéctica y la historia</h4>
+            <p><strong>Georg Wilhelm Friedrich Hegel</strong> (1770-1831) es la influencia filosófica más profunda en Marx. Hegel había desarrollado una concepción <em>dialéctica</em> de la realidad: todo proceso histórico avanza a través de contradicciones internas que se superan en una síntesis superior (tesis → antítesis → síntesis). Para Hegel, el motor de la historia es el <strong>Espíritu</strong> (la razón universal) que se despliega en el tiempo tomando conciencia de sí mismo.</p>
+            <p>Marx acepta el método dialéctico pero rechaza el idealismo hegeliano. En su famosa expresión, pone la dialéctica «del revés»: lo que mueve la historia no es el Espíritu ni las ideas, sino la <strong>realidad material</strong>.</p>
+
+            <div class="quote-box">
+                «Mi método dialéctico no solo es fundamentalmente distinto del de Hegel, sino que es su antítesis directa. Para Hegel, el proceso mental es el demiurgo de lo real; para mí, lo ideal no es más que lo material transpuesto y traducido en la cabeza humana.»
+                <cite>— Marx, <em>El Capital</em>, Postfacio a la segunda edición (1873)</cite>
+            </div>
+
+            <h4>2. Feuerbach: el materialismo y la crítica de la religión</h4>
+            <p><strong>Ludwig Feuerbach</strong> (1804-1872) da el paso del idealismo al materialismo: el ser humano no es un momento del Espíritu, sino un ser natural y sensible. La religión es para Feuerbach la proyección de las cualidades humanas en un ser imaginario (Dios): el ser humano se aliena, empobrece, al transferir sus propias perfecciones a una entidad sobrenatural.</p>
+            <p>Marx adopta el materialismo y la crítica de la religión, pero va más lejos: la alienación religiosa es un <em>síntoma</em>, no la causa profunda. «La religión es el opio del pueblo»: calma el sufrimiento real pero no lo elimina. Para acabar con la alienación religiosa hay que acabar con las condiciones materiales que la generan.</p>
+
+            <h4>3. La economía política clásica</h4>
+            <p><strong>Adam Smith</strong> y <strong>David Ricardo</strong> habían desarrollado la teoría del valor-trabajo: el valor de las mercancías depende del trabajo necesario para producirlas. Marx adopta esta teoría como punto de partida, pero extrae de ella una conclusión que los economistas burgueses se niegan a ver: si el trabajo es la fuente del valor, y el trabajador recibe en su salario menos de lo que produce, entonces la diferencia —la <strong>plusvalía</strong>— es apropiada gratuitamente por el capitalista. La explotación no es un accidente del sistema, sino su mecanismo central.</p>
+
+            <h4>4. El socialismo utópico</h4>
+            <p>Saint-Simon, Fourier y Owen habían denunciado las injusticias del capitalismo y propuesto comunidades ideales alternativas. Marx aprecia su diagnóstico pero critica su método: el socialismo utópico apela a la buena voluntad de los poderosos y diseña sociedades perfectas en el papel, sin comprender los mecanismos reales del cambio histórico. El socialismo «científico» marxista pretende identificar las leyes que hacen inevitable la superación del capitalismo.</p>
+
+            <div class="highlight-box">
+                <strong>La síntesis marxista:</strong> Marx toma la dialéctica de Hegel, la invierte con el materialismo de Feuerbach, la carga con el análisis económico de Smith y Ricardo, y la orienta políticamente superando las limitaciones del socialismo utópico.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Vida y obra -->
+<div class="modal-overlay" id="modal-vida">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">Vida y obra de Karl Marx</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-vida')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>De Tréveris a Londres: una vida de combate intelectual</h3>
+
+            <div class="thinker-card">
+                <h4>Karl Marx (1818–1883)</h4>
+                <p class="dates">Tréveris, Prusia · Londres</p>
+                <p>Filósofo, economista, historiador y revolucionario alemán. Fundador del materialismo histórico y del socialismo científico. Junto con Friedrich Engels, es el pensador más influyente en los movimientos políticos del siglo XX.</p>
+            </div>
+
+            <h4>Formación y primeros escritos (1818-1848)</h4>
+            <p>Nacido en el seno de una familia judía de clase media en Tréveris, Marx estudia Derecho en Bonn y filosofía en Berlín, donde entra en contacto con el hegelianismo. Su tesis doctoral (1841) versa sobre Epicuro y Demócrito. Como director del periódico <em>Rheinische Zeitung</em>, sus posiciones radicales le acarrean la censura y el exilio. Se instala en París (1843), donde conoce a Engels y redacta los <em>Manuscritos económico-filosóficos</em> (1844), en los que elabora su teoría de la alienación. Expulsado de Francia, se traslada a Bruselas, donde escribe la <em>Ideología Alemana</em> (1846) y las <em>Tesis sobre Feuerbach</em>.</p>
+
+            <h4>El Manifiesto Comunista y las revoluciones de 1848</h4>
+            <p>En 1848, encargado por la Liga de los Comunistas, Marx y Engels publican el <em>Manifiesto del Partido Comunista</em>, uno de los textos políticos más influyentes de la historia. Ese mismo año estalla la revolución en toda Europa. Tras el fracaso revolucionario, Marx se instala definitivamente en Londres, donde pasará el resto de su vida en una pobreza casi crónica, sostenida en parte por la generosidad de Engels.</p>
+
+            <h4>Los años del Capital (1848-1883)</h4>
+            <p>En Londres, Marx trabaja incansablemente en el <em>British Museum</em>. Participa activamente en la I Internacional (1864-1876) y dirige polémicas teóricas contra el anarquismo de Bakunin. En 1867 publica el primer tomo de <em>El Capital</em>, su obra magna, en la que analiza con rigor científico el modo de producción capitalista. Los tomos II y III serán publicados póstumamente por Engels a partir de los manuscritos de Marx.</p>
+
+            <h4>Obras fundamentales</h4>
+            <table>
+                <thead><tr><th>Obra</th><th>Año</th><th>Contenido</th></tr></thead>
+                <tbody>
+                    <tr><td>Manuscritos económico-filosóficos</td><td>1844</td><td>Teoría de la alienación. Inéditos en vida.</td></tr>
+                    <tr><td>Tesis sobre Feuerbach</td><td>1845</td><td>Crítica del materialismo contemplativo. «Transformar el mundo.»</td></tr>
+                    <tr><td>La ideología alemana</td><td>1846</td><td>Materialismo histórico y crítica de la ideología.</td></tr>
+                    <tr><td>Manifiesto Comunista</td><td>1848</td><td>Con Engels. El programa político del socialismo científico.</td></tr>
+                    <tr><td>El Capital, tomo I</td><td>1867</td><td>Análisis del modo capitalista de producción. Plusvalía.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: El comunismo -->
+<div class="modal-overlay" id="modal-comunismo">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">El comunismo</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-comunismo')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>El comunismo como horizonte de emancipación</h3>
+
+            <p>Para Marx, el comunismo no es una utopía diseñada en el papel, sino el <strong>movimiento real</strong> que supera las condiciones presentes. Es el resultado necesario del desarrollo interno de las contradicciones del capitalismo, el estadio histórico que sigue al socialismo una vez abolida la propiedad privada de los medios de producción.</p>
+
+            <h4>Las etapas de la transición</h4>
+            <p>Marx distingue un proceso por fases. Tras la revolución proletaria, la primera etapa es el <strong>socialismo</strong>: la clase obrera conquista el poder político y organiza una <strong>dictadura del proletariado</strong>, que no significa tiranía personal sino el gobierno de la clase mayoritaria frente a la minoría burguesa. En esta fase aún perviven algunas desigualdades y el principio distributivo es «de cada cual según sus capacidades, a cada cual según su trabajo».</p>
+            <p>En la fase superior, el <strong>comunismo pleno</strong>, el Estado se ha «extinguido» gradualmente por innecesario, la división del trabajo ha sido superada y rige el principio «de cada cual según sus capacidades, a cada cual según sus necesidades». Es la sociedad en la que cada ser humano puede desarrollar libremente todas sus potencialidades.</p>
+
+            <div class="quote-box">
+                «En la sociedad comunista, donde nadie tiene una esfera de actividad exclusiva sino que cada uno puede desarrollarse en cualquier campo que desee, la sociedad regula la producción general, haciendo posible que yo haga esto hoy y aquello mañana, que cace en la mañana, pesque en la tarde, cuide el ganado al atardecer, y critique después de cenar.»
+                <cite>— Marx y Engels, <em>La ideología alemana</em> (1846)</cite>
+            </div>
+
+            <h4>La extinción del Estado</h4>
+            <p>El Estado, para Marx, no es una institución neutral que representa el bien común: es el instrumento de dominación de la clase económicamente dominante. En el capitalismo, el Estado burgués protege la propiedad privada y los intereses de la burguesía. Cuando desaparezcan las clases sociales, el Estado perderá su razón de ser y se «extinguirá»: no será abolido por decreto, sino que simplemente resultará superfluo.</p>
+
+            <h4>El comunismo como plena realización humana</h4>
+            <p>En el fondo, el comunismo es para Marx la superación de la <strong>alienación</strong> en todos sus niveles. Si en el capitalismo el trabajador está separado de su trabajo, del producto, de otros seres humanos y de su propia esencia como especie, en el comunismo esa separación queda abolida: el ser humano recobra su unidad con su actividad productiva, con la naturaleza y con los demás.</p>
+
+            <div class="highlight-box red">
+                <strong>Atención crítica:</strong> Marx nunca describió en detalle cómo funcionaría el comunismo. Esta apertura fue fuente tanto de riqueza teórica como de los graves problemas históricos cuando distintos regímenes pretendieron «aplicar» el marxismo con resultados muy alejados del ideal emancipatorio original.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Glosario -->
+<div class="modal-overlay" id="modal-glosario">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">Glosario marxista</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-glosario')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>Conceptos fundamentales del marxismo</h3>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <strong>Materialismo histórico</strong>
+                    <span>La teoría según la cual las condiciones materiales de producción determinan la historia y las formas de conciencia social.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Modo de producción</strong>
+                    <span>La combinación de fuerzas productivas (tecnología, trabajo, recursos) y relaciones de producción (propietarios vs. no propietarios) que define una época histórica.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Infraestructura</strong>
+                    <span>La base económica de la sociedad: las fuerzas y relaciones de producción. Determina la superestructura.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Superestructura</strong>
+                    <span>El Estado, el derecho, la religión, el arte, la filosofía: las instituciones y formas de conciencia condicionadas por la infraestructura.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Alienación</strong>
+                    <span>El proceso por el que el trabajador se separa y enfrenta a los productos de su trabajo, a su actividad productiva, a otros seres humanos y a su esencia como especie.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Plusvalía</strong>
+                    <span>La diferencia entre el valor producido por el trabajador y el salario que recibe. Es la fuente del beneficio capitalista y la forma básica de explotación.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Fetichismo de la mercancía</strong>
+                    <span>El proceso por el que las relaciones sociales entre personas se presentan como relaciones entre cosas. Las mercancías parecen tener valor por sí mismas, ocultando el trabajo humano que las produce.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Ideología</strong>
+                    <span>El conjunto de ideas, valores y representaciones que justifican el orden social existente y ocultan las relaciones reales de dominación. «Las ideas de la clase dominante son las ideas dominantes.»</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Lucha de clases</strong>
+                    <span>El conflicto entre clases con intereses opuestos (en el capitalismo: burguesía vs. proletariado) que es el motor de la historia.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Praxis</strong>
+                    <span>La actividad humana transformadora que une teoría y práctica. Para Marx, la filosofía debe ser praxis: no solo interpretar el mundo sino transformarlo.</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Conciencia de clase</strong>
+                    <span>El reconocimiento por parte de una clase de su situación real y sus intereses históricos. El proletariado debe pasar de «clase en sí» a «clase para sí».</span>
+                </div>
+                <div class="concept-item">
+                    <strong>Dialéctica materialista</strong>
+                    <span>La aplicación del método dialéctico hegeliano a los procesos materiales e históricos. La realidad avanza por contradicciones que se resuelven en síntesis superiores.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Legado y críticas -->
+<div class="modal-overlay" id="modal-legado">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">Legado y críticas</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-legado')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>El impacto histórico del marxismo y sus límites</h3>
+
+            <h4>Un legado sin precedentes</h4>
+            <p>Difícilmente puede exagerarse la influencia de Marx en la historia contemporánea. Su pensamiento inspiró las revoluciones rusa (1917), china (1949), cubana (1959) y decenas de movimientos de liberación en todo el mundo. Transformó la sociología, la economía, la historia, la crítica literaria y la filosofía política. Contribuyó decisivamente a la conquista de los derechos laborales, la jornada de ocho horas, el sufragio universal y el Estado del bienestar: en muchos casos, los propietarios cedieron ante estas demandas precisamente para evitar que el capitalismo fuera desbordado por el movimiento obrero.</p>
+
+            <h4>Críticas al marxismo</h4>
+            <p>Las críticas al pensamiento marxista provienen de frentes muy distintos y con argumentos de desigual peso:</p>
+            <ul>
+                <li><strong>Determinismo económico:</strong> El reducir toda la superestructura a simple reflejo de la economía parece negar la autonomía relativa de la política, la cultura y las ideas.</li>
+                <li><strong>Escasa atención a la libertad individual:</strong> Liberales como Isaiah Berlin señalaron que los regímenes marxistas sacrificaron la libertad individual en nombre de la emancipación colectiva.</li>
+                <li><strong>El problema de la transición:</strong> ¿Cómo evitar que la «dictadura del proletariado» se convierta en dictadura tout court? La historia del siglo XX ofrece respuestas inquietantes.</li>
+                <li><strong>La clase como único eje de opresión:</strong> El feminismo, el antirracismo y otros movimientos señalan que el análisis marxista subordina otras formas de dominación (género, raza, etnia) a la clase social.</li>
+                <li><strong>El papel de la agencia humana:</strong> El énfasis en las leyes históricas puede dejar poco espacio para la responsabilidad y la creatividad individual.</li>
+            </ul>
+
+            <h4>La vigencia del diagnóstico</h4>
+            <p>Tras el colapso de la Unión Soviética (1991), muchos dieron por muerto al marxismo. Sin embargo, la crisis financiera global de 2008 y el aumento espectacular de la desigualdad en las últimas décadas han renovado el interés por sus análisis. Las obras de Thomas Piketty sobre la acumulación del capital, los debates sobre la precariedad laboral, la financiarización de la economía o la influencia de los grandes propietarios sobre la política guardan una inquietante resonancia con el diagnóstico marxista del capitalismo.</p>
+
+            <div class="highlight-box">
+                <strong>Conclusión:</strong> Marx puede estar equivocado en sus pronósticos (la revolución no llegó donde él esperaba) y en sus recetas (el comunismo históricamente realizado distó mucho de su visión). Pero sus categorías de análisis —alienación, fetichismo, ideología, lucha de clases— siguen siendo herramientas intelectuales de primer orden para comprender el capitalismo contemporáneo.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: Preguntas para el foro -->
+<div class="modal-overlay" id="modal-preguntas">
+    <div class="modal-box">
+        <div class="modal-topbar">
+            <span class="modal-topbar-title">Preguntas para el foro</span>
+            <div class="modal-topbar-actions">
+                <button class="btn-modal-action" onclick="toggleFullscreen(this)" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+                <button class="btn-modal-action" onclick="closeModal('modal-preguntas')" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h3>Cuestiones para orientar el debate en Kialo Edu</h3>
+            <p>El foro girará en torno a la pregunta central: <strong>¿Es el análisis marxista del capitalismo válido en el siglo XXI?</strong> Para prepararte, reflexiona sobre estas cuestiones:</p>
+
+            <h4>Sobre la alienación</h4>
+            <ul>
+                <li>¿Te reconoces en la descripción marxista del trabajo alienado? ¿En qué condiciones laborales actuales se manifestaría la alienación?</li>
+                <li>¿Es posible un trabajo no alienado dentro del sistema capitalista, o la alienación es estructural?</li>
+                <li>¿Podría aplicarse la teoría de la alienación a otros ámbitos de la vida contemporánea (consumo, redes sociales, ocio)?</li>
+            </ul>
+
+            <h4>Sobre la lucha de clases y la desigualdad</h4>
+            <ul>
+                <li>¿Sigue siendo la clase social el principal eje de la desigualdad, o han surgido otras formas de opresión (género, raza, cultura) que el marxismo no explica suficientemente?</li>
+                <li>Marx predijo que la polarización entre burguesía y proletariado se intensificaría. ¿Ha ocurrido eso? ¿Qué datos lo corroboran o lo refutan?</li>
+            </ul>
+
+            <h4>Sobre el comunismo y la alternativa</h4>
+            <ul>
+                <li>¿Los regímenes que se llamaron a sí mismos comunistas (URSS, China, Cuba…) son una refutación del marxismo o una traición a él?</li>
+                <li>¿Es posible superar el capitalismo? ¿Qué alternativas existen a su izquierda (socialismo democrático, decrecimiento, economía del bien común…)?</li>
+            </ul>
+
+            <h4>Sobre filosofía y transformación</h4>
+            <ul>
+                <li>Marx decía que los filósofos interpretan el mundo pero que hay que transformarlo. ¿Puede la filosofía (o el conocimiento en general) cambiar la sociedad? ¿Cómo?</li>
+                <li>¿Es la ideología un obstáculo real para el cambio social? ¿De qué forma actúa hoy la ideología dominante?</li>
+            </ul>
+
+            <div class="highlight-box blue">
+                <strong>Recuerda:</strong> En Kialo Edu debes argumentar con razones filosóficas y ejemplos concretos, no con opiniones vagas. Apoya tus tesis con lo que has aprendido en esta web.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PAGES (full-screen overlays)
+═══════════════════════════════════════════════════════════════════ -->
+
+<!-- PAGE: El materialismo histórico -->
+<div class="page-overlay" id="page-materialismo">
+    <div class="page-topbar">
+        <div class="page-topbar-left">
+            <button class="btn-back" onclick="closePage('page-materialismo')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                Volver
+            </button>
+            <span class="modal-topbar-title">El materialismo histórico</span>
+        </div>
+    </div>
+    <div class="page-content">
+        <h2>El materialismo histórico</h2>
+
+        <p>El <strong>materialismo histórico</strong> es la concepción de la historia que Marx desarrolla a partir de 1845-1846, especialmente en <em>La ideología alemana</em> y en el célebre «Prólogo» de <em>Contribución a la crítica de la economía política</em> (1859). Es, al mismo tiempo, el método de Marx para analizar la sociedad y su teoría sobre cómo funciona y cambia la historia.</p>
+
+        <h3>1. El punto de partida: los seres humanos como seres productores</h3>
+        <p>Marx no parte de ideas abstractas sobre la naturaleza humana, sino de un hecho concreto y verificable: los seres humanos, para sobrevivir, deben <strong>producir</strong>. A diferencia de los animales, que se adaptan al entorno, los humanos transforman activamente la naturaleza para satisfacer sus necesidades. Esta actividad productiva —el <strong>trabajo</strong>— es la actividad fundamental y definitoria del ser humano.</p>
+        <p>La clave del materialismo histórico está en este punto de partida: «No es la conciencia de los hombres lo que determina su ser, sino, al contrario, es su ser social lo que determina su conciencia». Las ideas, los valores, las creencias religiosas y filosóficas no flotan libremente en el aire: surgen de condiciones materiales concretas y sirven para legitimarlas o cuestionarlas.</p>
+
+        <div class="quote-box">
+            «En la producción social de su vida, los hombres entran en determinadas relaciones, necesarias e independientes de su voluntad, relaciones de producción que corresponden a un determinado grado de desarrollo de sus fuerzas productivas materiales. El conjunto de estas relaciones de producción forma la estructura económica de la sociedad, la base real sobre la que se eleva una superestructura jurídica y política, y a la que corresponden determinadas formas de conciencia social.»
+            <cite>— Marx, <em>Prólogo a la Contribución a la crítica de la economía política</em> (1859)</cite>
+        </div>
+
+        <h3>2. Infraestructura y superestructura</h3>
+        <p>Esta cita contiene el núcleo del modelo materialista. Marx distingue dos niveles en toda sociedad:</p>
+        <p>La <strong>infraestructura</strong> (o base económica) es el conjunto de las <em>fuerzas productivas</em> —tecnología, fuerza de trabajo, materias primas, organización del proceso productivo— más las <em>relaciones de producción</em> que se establecen entre los agentes. En el capitalismo, las relaciones de producción fundamentales son las que existen entre los propietarios de los medios de producción (burguesía) y los trabajadores que no poseen más que su fuerza de trabajo (proletariado).</p>
+        <p>La <strong>superestructura</strong> comprende el Estado, el derecho, las instituciones políticas, la religión, la filosofía, el arte, la moral y todas las formas de conciencia social. La superestructura no es independiente: está «determinada» —en último término— por la infraestructura. Las leyes protegen la propiedad privada; la religión promete compensación en el más allá por los sufrimientos terrenos; la filosofía burguesa presenta el orden existente como natural y racional.</p>
+
+        <div class="highlight-box">
+            <strong>Matización importante:</strong> Marx no dice que la superestructura sea un simple espejo pasivo de la base económica. Tiene cierta «autonomía relativa» y puede actuar sobre la infraestructura. Pero en última instancia (como dijo Engels) son las condiciones materiales las determinantes.
+        </div>
+
+        <h3>3. Los modos de producción y la historia</h3>
+        <p>La historia no es un proceso aleatorio ni el despliegue de un Espíritu universal: es el resultado de la tensión entre <strong>fuerzas productivas</strong> y <strong>relaciones de producción</strong>. Las fuerzas productivas (técnicas, conocimientos, organización) tienden a desarrollarse y crecer. Cuando el crecimiento de las fuerzas productivas choca con las relaciones de producción existentes —que las frenan y encorsetan— se produce una <strong>revolución social</strong> que instaura un nuevo modo de producción con nuevas relaciones.</p>
+
+        <p>Marx identifica varios modos de producción históricos:</p>
+        <div class="concept-grid">
+            <div class="concept-item">
+                <strong>Comunismo primitivo</strong>
+                <span>Sin propiedad privada ni clases. Propiedad colectiva de la tierra. Economía de subsistencia.</span>
+            </div>
+            <div class="concept-item">
+                <strong>Esclavismo</strong>
+                <span>El esclavo es propiedad del amo. Antigüedad clásica. Primera forma de explotación sistemática.</span>
+            </div>
+            <div class="concept-item">
+                <strong>Feudalismo</strong>
+                <span>El siervo está ligado a la tierra del señor. Economía agraria. Jerarquía estamental.</span>
+            </div>
+            <div class="concept-item">
+                <strong>Capitalismo</strong>
+                <span>El trabajador «libre» vende su fuerza de trabajo al propietario de los medios de producción. Modo de producción actual.</span>
+            </div>
+            <div class="concept-item">
+                <strong>Comunismo</strong>
+                <span>Abolición de la propiedad privada y las clases. El estadio al que tiende la historia según Marx.</span>
+            </div>
+        </div>
+
+        <h3>4. La ideología como falsa conciencia</h3>
+        <p>Una de las aportaciones más influyentes del materialismo histórico es el concepto de <strong>ideología</strong>. Las ideas dominantes en cada época son las ideas de la clase dominante: el sistema de creencias, valores y representaciones que justifica el orden existente y hace que los dominados lo perciban como natural, inevitable o incluso beneficioso para ellos.</p>
+        <p>La ideología opera ocultando las relaciones reales de dominación. En el capitalismo, la ideología liberal presenta la venta de fuerza de trabajo como un contrato entre libres e iguales, ocultando que la «libertad» del obrero es la libertad de morirse de hambre si no acepta las condiciones del capitalista. Presenta la propiedad privada como un derecho natural, ocultando que es el resultado de un proceso histórico de apropiación.</p>
+
+        <div class="highlight-box red">
+            <strong>Consecuencia política:</strong> Si la conciencia está determinada por las condiciones materiales, cambiar las ideas sin cambiar las condiciones es inútil. Para Marx, la emancipación solo puede lograrse a través de la transformación material de las relaciones de producción, no a través de la crítica filosófica o la reforma moral.
+        </div>
+    </div>
+</div>
+
+<!-- PAGE: La crítica del capitalismo -->
+<div class="page-overlay" id="page-capitalismo">
+    <div class="page-topbar">
+        <div class="page-topbar-left">
+            <button class="btn-back" onclick="closePage('page-capitalismo')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                Volver
+            </button>
+            <span class="modal-topbar-title">La crítica del capitalismo</span>
+        </div>
+    </div>
+    <div class="page-content">
+        <h2>La crítica del capitalismo</h2>
+        <p>El análisis del capitalismo que Marx desarrolla a lo largo de su vida combina filosofía, economía e historia. Sus tres grandes conceptos críticos —la <strong>alienación</strong>, la <strong>plusvalía</strong> y el <strong>fetichismo de la mercancía</strong>— son tres miradas distintas sobre el mismo fenómeno: la explotación sistemática del trabajador y la inversión de las relaciones entre personas y cosas que el capitalismo produce.</p>
+
+        <h3>1. La teoría de la alienación</h3>
+        <p>La teoría de la alienación (<em>Entfremdung</em>) es el corazón filosófico de los escritos juveniles de Marx, especialmente de los <em>Manuscritos económico-filosóficos de 1844</em>. Marx parte de una premisa: el trabajo debería ser la actividad en la que el ser humano se realiza, expresa su creatividad y se reconoce a sí mismo. Pero en el capitalismo ocurre exactamente lo contrario: el trabajo es la actividad en la que el ser humano se <strong>pierde</strong>.</p>
+
+        <p>Marx distingue cuatro formas de alienación:</p>
+
+        <div class="thinker-card">
+            <h4>1ª. Alienación respecto al producto del trabajo</h4>
+            <p>El objeto que el trabajador produce no le pertenece: es propiedad del capitalista. El trabajador «da vida» a algo que se convierte en una potencia independiente y hostil frente a él. Cuanto más produce el obrero, más poderoso se hace el capital que lo domina.</p>
+        </div>
+
+        <div class="thinker-card">
+            <h4>2ª. Alienación respecto a la actividad productiva</h4>
+            <p>El trabajador no trabaja para realizarse, sino para sobrevivir. El trabajo es un medio, no un fin. El obrero se siente libre fuera del trabajo (comiendo, durmiendo, procreando) y alienado dentro de él. Su actividad más específicamente humana —trabajar, transformar el mundo— se convierte en una tortura.</p>
+        </div>
+
+        <div class="thinker-card">
+            <h4>3ª. Alienación respecto a la «vida genérica» o esencia de especie</h4>
+            <p>El ser humano es el único animal que puede relacionarse con su propia especie como con un objeto: puede hacer de su actividad productiva un fin consciente. En el capitalismo, esta capacidad se invierte: trabajar para vivir en lugar de vivir para trabajar. El ser humano se comporta con su actividad más propia como un animal: instintivamente, para sobrevivir.</p>
+        </div>
+
+        <div class="thinker-card">
+            <h4>4ª. Alienación respecto a los otros seres humanos</h4>
+            <p>La alienación respecto a la naturaleza, a la actividad y a la especie implica la alienación de los demás. Las relaciones entre personas se convierten en relaciones de competencia, explotación e instrumentalización recíproca.</p>
+        </div>
+
+        <h3>2. La plusvalía: el mecanismo de la explotación</h3>
+        <p>En <em>El Capital</em>, Marx abandona el lenguaje filosófico-humanista de la alienación para hacer un análisis económico riguroso. El concepto central es el de <strong>plusvalía</strong> (<em>Mehrwert</em>).</p>
+        <p>Marx parte de la <strong>teoría del valor-trabajo</strong>: el valor de una mercancía está determinado por el tiempo de trabajo socialmente necesario para producirla. La fuerza de trabajo del obrero es también una mercancía, cuyo valor equivale al coste de reproducción del trabajador (alimentación, vivienda, educación de los hijos, etc.) —es decir, a su salario.</p>
+        <p>Pero el trabajador no trabaja solo lo suficiente para reproducir su fuerza de trabajo. Si su jornada es de diez horas y necesita seis para reproducir su fuerza de trabajo (trabajo necesario), trabaja cuatro horas más (trabajo excedente). El valor producido en esas cuatro horas adicionales —la <strong>plusvalía</strong>— es apropiado gratuitamente por el capitalista. Ahí radica la explotación: no en el engaño o la violencia directa, sino en la propia estructura del sistema.</p>
+
+        <div class="quote-box">
+            «El capitalista paga el valor de la fuerza de trabajo y recibe a cambio el valor que esa fuerza produce durante la jornada laboral, que es mayor que el valor pagado. Esta diferencia es la plusvalía; nadie la roba, nadie la falsifica: emerge del funcionamiento normal del mercado.»
+            <cite>— Marx, <em>El Capital</em>, vol. I (paráfrasis)</cite>
+        </div>
+
+        <p>Marx distingue dos formas de aumentar la plusvalía: la <strong>plusvalía absoluta</strong> —prolongando la jornada laboral— y la <strong>plusvalía relativa</strong> —aumentando la productividad mediante la técnica, de modo que el trabajo necesario sea una fracción menor de la jornada.</p>
+
+        <h3>3. El fetichismo de la mercancía</h3>
+        <p>El <strong>fetichismo de la mercancía</strong> es quizá el análisis más original y filosóficamente rico de <em>El Capital</em>. Marx observa que en la sociedad capitalista ocurre algo extraño: las relaciones entre personas se presentan como si fueran relaciones entre cosas. Las mercancías parecen tener valor por sí mismas, como si fuera una propiedad natural suya, ocultando el hecho de que ese valor es trabajo humano cristalizado.</p>
+        <p>El término «fetichismo» alude a la práctica de ciertas religiones de atribuir poderes sobrenaturales a objetos materiales. Marx establece una analogía: así como el fetichista ve en un ídolo de madera poderes que él mismo le ha atribuido, el participante en la economía capitalista ve en las mercancías propiedades (el valor, el precio) que en realidad son relaciones sociales entre trabajadores.</p>
+
+        <div class="highlight-box green">
+            <strong>Ejemplo concreto:</strong> Cuando compramos un teléfono móvil, vemos su precio como una propiedad objetiva del aparato. No vemos las condiciones de trabajo de quienes lo fabricaron, las horas que emplearon, las relaciones de explotación que hicieron posible ese precio. El fetichismo invisibiliza a los productores reales.
+        </div>
+
+        <p>El fetichismo de la mercancía no es un error individual que se corrige con más información: es una ilusión estructural, producida por el propio funcionamiento del mercado capitalista. Mientras las personas intercambien sus productos como mercancías, las relaciones sociales entre ellas se les aparecerán inevitablemente como relaciones entre cosas.</p>
+    </div>
+</div>
+
+<!-- PAGE: La lucha de clases -->
+<div class="page-overlay" id="page-clases">
+    <div class="page-topbar">
+        <div class="page-topbar-left">
+            <button class="btn-back" onclick="closePage('page-clases')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                Volver
+            </button>
+            <span class="modal-topbar-title">La lucha de clases</span>
+        </div>
+    </div>
+    <div class="page-content">
+        <h2>La lucha de clases</h2>
+
+        <p>La <strong>lucha de clases</strong> es, para Marx, el motor de la historia. No es una tesis moral (que haya que «odiar» a los ricos) sino un análisis científico: en toda sociedad dividida en clases, los intereses de unas y otras son objetivamente incompatibles, y esa contradicción genera el conflicto que empuja a la historia hacia adelante.</p>
+
+        <div class="quote-box">
+            «La historia de todas las sociedades hasta nuestros días es la historia de la lucha de clases. Hombre libre y esclavo, patricio y plebeyo, señor y siervo, maestro y oficial; en una palabra, opresores y oprimidos, siempre enfrentados, mantuvieron una lucha ininterrumpida, velada unas veces y otras franca y abierta, en una lucha que terminó siempre con la transformación revolucionaria de toda la sociedad o el hundimiento de las clases en pugna.»
+            <cite>— Marx y Engels, <em>Manifiesto del Partido Comunista</em> (1848)</cite>
+        </div>
+
+        <h3>1. Clase en sí y clase para sí</h3>
+        <p>Para que la lucha de clases sea políticamente eficaz, no basta con que el proletariado exista como categoría económica objetiva (clase «<strong>en sí</strong>»): es necesario que tome conciencia de su situación, de sus intereses históricos y de su capacidad transformadora. Esta conciencia convierte al proletariado en clase «<strong>para sí</strong>».</p>
+        <p>Aquí reside uno de los papeles fundamentales del partido revolucionario y de los intelectuales orgánicos: ayudar a la clase obrera a pasar de la conciencia empírica inmediata («mi jefe me explota») a la conciencia de clase desarrollada (comprensión de los mecanismos del capitalismo y del proyecto de superarlo).</p>
+
+        <h3>2. Burguesía y proletariado en el capitalismo</h3>
+        <p>En el modo de producción capitalista, el conflicto fundamental enfrenta a la <strong>burguesía</strong> —propietaria de los medios de producción: fábricas, máquinas, tierra— y al <strong>proletariado</strong> —que solo posee su fuerza de trabajo. Sus intereses son estructuralmente opuestos: la burguesía tiende a maximizar la plusvalía (bajar salarios, alargar jornadas, aumentar la productividad); el proletariado, a defender y mejorar sus condiciones de vida.</p>
+        <p>Marx observa que el capitalismo tiene una tendencia interna a la <strong>concentración y centralización del capital</strong>: los capitalistas grandes absorben a los pequeños, la clase media se proletariza gradualmente y la sociedad tiende a polarizarse en dos grandes campos. Al mismo tiempo, el capitalismo crea involuntariamente las condiciones de su propia superación: concentra a la clase obrera en grandes fábricas, la organiza, la hace consciente de sus intereses comunes.</p>
+
+        <h3>3. El Manifiesto Comunista (1848)</h3>
+        <p>Escrito por encargo de la Liga de los Comunistas y publicado semanas antes de que estallara la revolución de 1848, el <em>Manifiesto del Partido Comunista</em> es el texto político más leído e influyente de la historia moderna. En sus pocas páginas, Marx y Engels sintetizan su teoría de la historia, su análisis del capitalismo y su programa político con una claridad y una fuerza retórica extraordinarias.</p>
+
+        <p>El texto tiene cuatro partes fundamentales:</p>
+        <ul>
+            <li><strong>Parte I:</strong> La historia de la lucha de clases como motor de la historia. El papel histórico revolucionario de la burguesía. La contradicción interna del capitalismo.</li>
+            <li><strong>Parte II:</strong> La relación entre comunistas y proletarios. El objetivo inmediato: conquista del poder político por el proletariado y abolición de la propiedad privada.</li>
+            <li><strong>Parte III:</strong> Crítica de las otras corrientes socialistas: socialismo reaccionario, socialismo conservador y socialismo utópico.</li>
+            <li><strong>Parte IV:</strong> La actitud de los comunistas ante los distintos partidos de oposición. Cierra con la célebre consigna: «¡Proletarios de todos los países, uníos!»</li>
+        </ul>
+
+        <h3>4. La revolución y la dictadura del proletariado</h3>
+        <p>Para Marx, el capitalismo no se superará pacíficamente: la burguesía no renunciará voluntariamente al poder que le otorga la propiedad de los medios de producción. Será necesaria una <strong>revolución</strong> en la que el proletariado conquiste el poder político. Marx es consciente de que las formas concretas de la revolución dependerán de las circunstancias históricas de cada país: en países con tradición democrática, admite incluso la posibilidad de una transformación gradual a través de medios electorales.</p>
+        <p>Una vez conquistado el poder, el proletariado establecerá la <strong>dictadura del proletariado</strong>: no la tiranía de una persona o partido, sino el gobierno de la clase mayoritaria que utilizará el Estado para desposeer a la burguesía y socializar los medios de producción. Este es el período de transición hacia el comunismo.</p>
+
+        <div class="highlight-box">
+            <strong>Síntesis:</strong> La lucha de clases no es para Marx un fenómeno eterno ni deseable en sí mismo, sino la palanca histórica que, al crear las contradicciones insolubles del capitalismo, empujará a su superación hacia una sociedad sin clases donde esa lucha ya no tenga razón de ser.
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════════════════ -->
+<script>
+// ── Reveal on scroll ──
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Modals ──
+function openModal(id) {
+    const overlay = document.getElementById(id);
+    overlay.style.display = 'flex';
+    requestAnimationFrame(() => overlay.classList.add('active'));
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+    const overlay = document.getElementById(id);
+    const box = overlay.querySelector('.modal-box');
+    box.classList.remove('fullscreen');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    setTimeout(() => { overlay.style.display = 'none'; }, 300);
+}
+
+function toggleFullscreen(btn) {
+    const box = btn.closest('.modal-box');
+    box.classList.toggle('fullscreen');
+    const isFS = box.classList.contains('fullscreen');
+    btn.innerHTML = isFS
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+    btn.title = isFS ? 'Salir de pantalla completa' : 'Pantalla completa';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal(overlay.id);
+    });
+});
+
+// ── Full pages ──
+function openPage(id) {
+    const page = document.getElementById(id);
+    page.style.display = 'block';
+    requestAnimationFrame(() => page.classList.add('active'));
+    document.body.style.overflow = 'hidden';
+    page.scrollTop = 0;
+}
+
+function closePage(id) {
+    const page = document.getElementById(id);
+    page.classList.remove('active');
+    document.body.style.overflow = '';
+    setTimeout(() => { page.style.display = 'none'; }, 300);
+}
+
+// ── Escape key ──
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(m => closeModal(m.id));
+        document.querySelectorAll('.page-overlay.active').forEach(p => closePage(p.id));
+    }
+});
+</script>
+
+</body>
+</html>
